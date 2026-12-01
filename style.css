@@ -479,3 +479,25 @@ h1, h2, h3, p { margin-top: 0; }
   .quiz-box { padding: 20px; }
   .quiz-topo { font-size: .8rem; }
 }
+
+
+/* Ajustes para leitura mais ampla e confortável na página historia.html */
+.historia-grid-ampla {
+  display: block;
+  width: 100%;
+}
+.historia-grid-ampla .historia-artigo {
+  width: 100%;
+  padding: 36px 44px;
+}
+.historia-subsecao-titulo {
+  color: var(--azul);
+  font-family: var(--fonte-display);
+  font-size: 1.25rem;
+  margin: 26px 0 10px;
+}
+@media (max-width: 600px) {
+  .historia-grid-ampla .historia-artigo {
+    padding: 24px 20px;
+  }
+}

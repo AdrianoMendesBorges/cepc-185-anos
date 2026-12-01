@@ -49,14 +49,23 @@ function iniciarMenuMobile() {
 function iniciarFiltroTimeline() {
   const botoes = document.querySelectorAll(".filtro-btn");
   const itens = document.querySelectorAll(".timeline-item");
+
+  function filtrarPorPeriodo(periodo) {
+    itens.forEach(item => {
+      item.classList.toggle("oculto", item.dataset.periodo !== periodo);
+    });
+  }
+
+  const botaoAtivo = document.querySelector(".filtro-btn.ativo") || botoes[0];
+  if (botaoAtivo) {
+    filtrarPorPeriodo(botaoAtivo.dataset.periodo);
+  }
+
   botoes.forEach(botao => {
     botao.addEventListener("click", () => {
       botoes.forEach(b => b.classList.remove("ativo"));
       botao.classList.add("ativo");
-      const periodo = botao.dataset.periodo;
-      itens.forEach(item => {
-        item.classList.toggle("oculto", periodo !== "todos" && item.dataset.periodo !== periodo);
-      });
+      filtrarPorPeriodo(botao.dataset.periodo);
     });
   });
 }
